@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Role;
-use Barryvdh\Debugbar\Facades\Debugbar;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,38 +30,21 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,',
-            'password' => 'nullable|min:8',
+        $data = $request->validate([
+            'name' => 'required|string|max:255|unique:users,name',
+            'email' => 'required|string|lowercase|email|max:255|unique:users,email',
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-
         ]);
 
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'photo' => $request->file('photo')?->getContent(),
+        ]);
+        $user->roles()->attach(Role::firstOrCreate(['role_name' => 'student']));
 
-        $user = new User();
-        if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $imageData = file_get_contents($file);
-
-            $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-                'photo' => $imageData,
-
-            ]);
-        } else {
-            $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-
-
-            ]);
-        }
-        $studentRole = Role::where('role_name', 'student')->first();
-        $user->roles()->attach($studentRole);
         event(new Registered($user));
 
         Auth::login($user);

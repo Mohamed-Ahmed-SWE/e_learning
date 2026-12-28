@@ -1,10 +1,7 @@
 <x-guest-layout>
-
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
     <div class="container hi row justify-content-center">
         <div class="formain form rounded-4 p-1 pt-2 col-12 col-md-8 col-lg-6 col-xl-4">
-            <img src="{{ asset('../resources/img/SUT_Logo-removebg-preview.png') }}" alt="Sut logo" width="140px">
+            <img src="{{ asset('img/logo.png') }}" alt="Sut logo" width="140px">
 
             <form class="d-flex flex-column align-items-center" id="loginform" action="{{ route('password.email') }}"
                 method="post">
@@ -30,6 +27,7 @@
 
                 </div>
                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                <x-auth-session-status class="mt-2" :status="session('status')" />
 
 
                 <!-- Submit Button -->

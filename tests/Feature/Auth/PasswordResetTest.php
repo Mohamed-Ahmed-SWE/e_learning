@@ -70,4 +70,16 @@ class PasswordResetTest extends TestCase
             return true;
         });
     }
+
+    public function test_the_reset_link_is_not_shown_in_the_browser(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $this->from('/forgot-password')
+            ->post('/forgot-password', ['email' => $user->email])
+            ->assertRedirect('/forgot-password')
+            ->assertSessionHas('status');
+    }
 }

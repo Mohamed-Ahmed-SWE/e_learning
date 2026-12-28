@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="container hi row justify-content-center">
         <div class="smain form rounded-4 p-1 pt-2 col-12 col-md-8 col-lg-6 col-xl-4 visible">
-            <img src="{{ asset('../resources/img/SUT_Logo-removebg-preview.png') }}" alt="mcv logo" width="200px">
+            <img src="{{ asset('img/logo.png') }}" alt="mcv logo" width="200px">
 
             <form class="d-flex flex-column align-items-center was-validated" id="signupform"
                 action="{{ route('register') }}" method="post" name="signUp" enctype="multipart/form-data">

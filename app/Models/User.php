@@ -47,29 +47,36 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function roles()
     {
-
         return $this->belongsToMany(Role::class, 'rolegroup', 'user_id', 'role_id');
     }
 
-    // Helper method to check if user has a certain role
-    public function hasRole($roleName)
+    public function hasRole(string $roleName): bool
     {
         return $this->roles()->where('role_name', $roleName)->exists();
-    }
-    public function role()
-    {
-        return $this->belongsTo(Role::class);
     }
 
     public function penalties()
     {
         return $this->belongsToMany(Penalty::class, 'havepenalties', 'user_id', 'penalties_id');
     }
-    public function hasPenalty($penaltyId)
+
+    public function hasPenalty(int $penaltyId): bool
     {
         return $this->penalties()->where('penalties_id', $penaltyId)->exists();
     }
-    
+
+    public function hasPurchased(Book $book): bool
+    {
+        return Purchase::where('user_id', $this->id)->where('book_id', $book->id)->exists();
+    }
+
+    /** A student reads the books they bought, and the books they borrowed and did not return yet. */
+    public function canRead(Book $book): bool
+    {
+        return $this->hasPurchased($book)
+            || $book->borrows()->where('user_id', $this->id)->whereNull('returned_at')->exists();
+    }
 }

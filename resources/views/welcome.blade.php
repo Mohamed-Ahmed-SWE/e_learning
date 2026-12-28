@@ -2,8 +2,8 @@
     <x-slot name="slot">
         <main>
             <section class="background">
-            @if (session('success'))
-                <strong class="text-center mb-2 alert alert-danger container d-block">you have panelty</strong>
+                @if (session('error'))
+                    <strong class="text-center mb-2 alert alert-danger container d-block">{{ session('error') }}</strong>
                 @endif
                 <div class="most container">
                     <h1 class=" ms-3 h1borrowed">Most Borrowed Books</h1>

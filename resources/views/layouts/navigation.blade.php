@@ -6,12 +6,12 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ asset('../resources/img/SUT_Logo-removebg-preview.png') }}" alt="sut log"
+                        <img src="{{ asset('img/logo.png') }}" alt="sut log"
                             width="140px"> </a>
                 </div>
 
                 <!-- Navigation Links -->
-                @if (Auth::check() && Auth::user()->hasRole('Admin'))
+                @if (Auth::check() && Auth::user()->hasRole('admin'))
                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                             {{ __('browse') }}
@@ -35,7 +35,7 @@
                         <img class='rounded-circle' style="width:50px;height:50px"
                             src="data:image/jpeg;base64,{{ base64_encode(Auth::user()->photo) }}" alt="">
                     @else
-                    <img src="{{ asset('../resources/img/user.avif') }}" 
+                    <img src="{{ asset('img/user.avif') }}" 
                     class="card-img-top rounded-circle" />
                     @endif
                 </div>
@@ -93,15 +93,16 @@
 
     <!-- Responsive Navigation Menu -->
     <div :class="{ 'block': open, 'hidden': !open }" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-        
-            <x-responsive-nav-link :href="route('user.index')" :active="request()->routeIs('user.index')">
-                {{ __('Users') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('book.index')" :active="request()->routeIs('book.index')">
-                {{ __('Books') }}
-            </x-responsive-nav-link>
-        </div>
+        @if (Auth::user()->hasRole('admin'))
+            <div class="pt-2 pb-3 space-y-1">
+                <x-responsive-nav-link :href="route('user.index')" :active="request()->routeIs('user.index')">
+                    {{ __('Users') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('book.index')" :active="request()->routeIs('book.index')">
+                    {{ __('Books') }}
+                </x-responsive-nav-link>
+            </div>
+        @endif
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">

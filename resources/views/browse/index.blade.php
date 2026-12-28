@@ -2,6 +2,7 @@
     <x-slot name="slot">
         <main>
             <section class="background" style="padding-block-end: 50px">
+                <x-message class="container" />
                 <div class="container">
                     <div class="text-center mt-5 d-flex justify-content-center">
                         @if ($books->isEmpty())
