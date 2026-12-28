@@ -4,15 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class role extends Model
+class Role extends Model
 {
-  protected $table = 'role'; // Ensure the correct table name
-  protected $fillable = ['role_name'];
+    protected $table = 'role';
 
-  public $timestamps = false; // Disable timestamps
-  public function roles()
-  {
-      return $this->belongsToMany(Role::class, 'rolegroup');
-  }
-  
+    protected $fillable = ['role_name'];
+
+    public $timestamps = false;
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'rolegroup');
+    }
 }
