@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -95,5 +96,41 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_photo_can_be_changed_and_deleted(): void
+    {
+        $user = $this->student();
+        $data = ['name' => $user->name, 'email' => $user->email];
+
+        $this->actingAs($user)->patch('/profile', $data + ['photo' => $this->picture()])->assertSessionHasNoErrors();
+        $this->assertSame($this->picture()->getContent(), $user->fresh()->photo);
+
+        $this->actingAs($user)->get('/profile')->assertSee('id="photo-form"', false);
+        $this->actingAs($user)->patch('/profile', $data + ['delete_photo' => '1']);
+        $this->assertNull($user->fresh()->photo);
+    }
+
+    public function test_photo_type_and_size_are_checked(): void
+    {
+        $user = $this->student();
+        $data = ['name' => $user->name, 'email' => $user->email];
+        $page = UploadedFile::fake()->createWithContent('photo.html', '<script>alert(1)</script>');
+
+        $this->actingAs($user)->patch('/profile', $data + ['photo' => $page])->assertSessionHasErrors('photo');
+        $this->actingAs($user)->patch('/profile', $data + ['photo' => $this->picture('big.png', 3 * 1024 * 1024)])
+            ->assertSessionHasErrors('photo');
+
+        $this->assertNull($user->fresh()->photo);
+    }
+
+    public function test_user_with_a_photo_can_delete_their_account(): void
+    {
+        $user = $this->student();
+        $user->forceFill(['photo' => $this->picture()->getContent()])->save();
+
+        $this->actingAs($user)->delete('/profile', ['password' => 'password'])->assertRedirect('/');
+
+        $this->assertNull($user->fresh());
     }
 }
