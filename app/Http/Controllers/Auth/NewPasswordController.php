@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\PasswordReset;
-use Barryvdh\Debugbar\Facades\Debugbar;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -35,14 +34,9 @@ class PasswordResetLinkController extends Controller
             $request->only('email')
         );
 
-        // Redirect to the reset password page if the link was sent
+        // The link goes only to the owner of the email.
         if ($status == Password::RESET_LINK_SENT) {
-            // Find the user and create a token
-            $user = User::where('email', $request->email)->first();
-            $token = Password::createToken($user);
-
-            // Redirect to the reset password form with the token
-            return redirect()->route('password.reset', ['token' => $token, 'email' => $request->email]);
+            return back()->with('status', __($status));
         }
 
         return back()->withErrors(['email' => __($status)]);

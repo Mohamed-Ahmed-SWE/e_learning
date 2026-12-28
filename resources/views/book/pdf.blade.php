@@ -188,7 +188,7 @@
         });
 
         function loadPDF() {
-            const pdfPath = "{{ asset('assets/' . $pdf) }}"; // Use Laravel's asset helper
+            const pdfPath = "{{ route('pdf.file', $book->id) }}";
             const pdfFile = pdfjsLib.getDocument(pdfPath);
             resetCurrentPDF();
             pdfFile.promise.then((doc) => {

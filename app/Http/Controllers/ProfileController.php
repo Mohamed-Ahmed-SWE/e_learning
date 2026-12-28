@@ -7,7 +7,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -27,20 +26,18 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $request->user()->fill($request->safe()->only(['name', 'email']));
 
         if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $imageData = file_get_contents($file);
-            $request->user()->photo = $imageData;
+            $request->user()->photo = $request->file('photo')->getContent();
         }
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
         }
-                if ($request->input('delete_photo') == '1' ) 
-        { 
-            $request->user()->photo = null ; 
+
+        if ($request->input('delete_photo') == '1') {
+            $request->user()->photo = null;
         }
 
         $request->user()->save();
@@ -58,10 +55,6 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-
-        if ($user->photo) {
-            Storage::disk('public')->delete($user->photo);
-        }
 
         Auth::logout();
 

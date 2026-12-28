@@ -16,6 +16,11 @@
             ">
                     {{ session('error') }}
                 </div>
+            @elseif($errors->any())
+                <div class="alert alert-danger p-1 w-50 text-center" style="margin: 0;padding:0;
+            ">
+                    {{ $errors->first() }}
+                </div>
             @endif
 
             <button x-data='' x-on:click.prevent="$dispatch('open-modal',
@@ -66,7 +71,7 @@
                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
                 <x-input-error :messages="$errors->get('role')" class="mt-2" />
                 <div class="d-flex justify-content-center">
-                    <button class="btn btn-primary mb-3" type="sumbit">Create</button>
+                    <button class="btn btn-primary mb-3" type="submit">Create</button>
                 </div>
             </form>
 
@@ -79,13 +84,13 @@
                     <div class="card col rounded-circle p-0" style="width:150px ;height:150px;">
                         <button x-data=''
                             x-on:click.prevent="$dispatch('open-modal',
-        '{{ $user->name }}-info')">
+        'user-{{ $user->id }}-info')">
 
                             @if ($user->photo)
-                                <img src="data:image/jpeg;base64,{{ $user->photo }}" alt="{{ $user->name }}'s Photo"
+                                <img src="data:image/jpeg;base64,{{ base64_encode($user->photo) }}" alt="{{ $user->name }}'s Photo"
                                     style="width:150px;height:150px" class="card-img-top rounded-circle">
                             @else
-                                <img src="{{ asset('../resources/img/user.avif') }}" style="width:150px;height:150px"
+                                <img src="{{ asset('img/user.avif') }}" style="width:150px;height:150px"
                                     class="card-img-top rounded-circle" />
                             @endif
 
@@ -94,15 +99,11 @@
 
                        
                         @php
-        $color = '';
-        if ($user->hasPenalty('2')) {
-            $color = 'red';
-        } elseif ($user->hasPenalty('1')) {
-            $color = 'orange';
-            if ($user->hasPenalty('2')) {
-                $color = 'red'; 
-            }
-        }
+        $color = match (true) {
+            $user->penalties->contains(App\Models\Penalty::HIGH) => 'red',
+            $user->penalties->contains(App\Models\Penalty::LOW) => 'orange',
+            default => '',
+        };
     @endphp
 
     <style>
@@ -112,7 +113,7 @@
     </style>
 
     <b class="user-name-circle user-name-circle-{{ $user->id }}">{{ $user->name }}</b>
-                    <x-modal name="{{ $user->name }}-info">
+                    <x-modal name="user-{{ $user->id }}-info">
                         <x-table>
                             <x-slot name="tableHead">
                                 <th>Name</th>
@@ -131,16 +132,16 @@
 
                         <div class="d-flex justify-content-center">
                             <button class="btn btn-danger mb-4" x-data=''
-                                x-on:click.prevent="() => { $dispatch('close'); $dispatch('open-modal', '{{ $user->name }}-deletion'); }">Delete</button>
+                                x-on:click.prevent="() => { $dispatch('close'); $dispatch('open-modal', 'user-{{ $user->id }}-deletion'); }">Delete</button>
                             <button class="btn btn-warning ms-3 mb-4"
-                                x-on:click.prevent="()=> {  $dispatch('close'); $dispatch('open-modal','{{ $user->name }}-edit');}">Edit</button>
+                                x-on:click.prevent="()=> {  $dispatch('close'); $dispatch('open-modal','user-{{ $user->id }}-edit');}">Edit</button>
                             <button class="btn btn-success ms-3 mb-4" x-data=''
-                                x-on:click.prevent="() => { $dispatch('close'); $dispatch('open-modal', '{{ $user->name }}-penalties'); }">Penalty</button>
+                                x-on:click.prevent="() => { $dispatch('close'); $dispatch('open-modal', 'user-{{ $user->id }}-penalties'); }">Penalty</button>
                         </div>
 
                     </x-modal>
 
-                    <x-modal name="{{ $user->name }}-deletion">
+                    <x-modal name="user-{{ $user->id }}-deletion">
                         <form action="{{ route('user.destroy', ['user' => $user->id]) }}" method="POST"
                             style="display:inline;">
                             @csrf
@@ -159,7 +160,7 @@
 
                             <div class="mt-6 flex justify-center">
                                 <x-secondary-button
-                                    x-on:click.prevent="()=>$dispatch('close');$dispatch('open-modal','{{ $user->name }}-info')">
+                                    x-on:click.prevent="()=>$dispatch('close');$dispatch('open-modal','user-{{ $user->id }}-info')">
                                     {{ __('Cancel') }}
                                 </x-secondary-button>
 
@@ -169,7 +170,7 @@
                             </div>
                         </form>
                     </x-modal>
-                    <x-modal name="{{ $user->name }}-edit" action="/users/{{ $user->id }}">
+                    <x-modal name="user-{{ $user->id }}-edit">
                         <form action="{{ route('user.update', ['user' => $user->id]) }}" method="POST"
                             enctype="multipart/form-data">
                             @csrf
@@ -187,8 +188,8 @@
                                             value="{{ $user->name }}" class="form-control" required /></td>
                                     <td><x-text-input class="form-control" id="email" name="email"
                                             value="{{ $user->email }}" class="form-control" required /></td>
-                                            <td><x-text-input class="form-control" id="password" name="password"
-                                             class="form-control"  /></td>
+                                            <td><x-text-input class="form-control" type="password" name="password"
+                                            autocomplete="new-password" /></td>
                                     <td><select class="form-control" id="roles" name="role[]"
                                             style="width:120px; height:40px">
                                             @foreach ($roles as $role)
@@ -212,7 +213,7 @@
 
 
                     </x-modal>
-                    <x-modal name="{{ $user->name }}-penalties" class="w-full max-w-2xl mx-auto">
+                    <x-modal name="user-{{ $user->id }}-penalties" class="w-full max-w-2xl mx-auto">
                     <form action="{{ route('user.destroyPenalty', ['user' => $user->id]) }}" method="post" class="p-10">
     @csrf
     <x-table>
@@ -264,35 +265,7 @@
                         </div>
 
                         </form>
-                       
 
-                        <!-- <form action="" method="post" id="penaltyAddForm">
-=======
-<form action="asdf.php" method="post" id="penaltyAddForm">
->>>>>>> 34e838908fe73359cc16dac6f8c12982ccee67dd
-@csrf
-<select id="penalty-dropdown"
-class=" form-select mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-opacity-50">
-<option value="">Select a penalty</option>
-@foreach ($user->penalties->groupBy('duration') as $duration => $penalties)
-<optgroup label="{{ $duration }}">
-@foreach ($penalties as $penalty)
-<option value="{{ $penalty->id }}">{{ $penalty->penalty_type }}
-</option>
-@endforeach
-</optgroup>
-@endforeach
-</select>
-
-
-</form>
-
-</div>
-<div class="d-flex justify-content-center mt-4">
-<button form="penaltyAddForm" class="btn btn-primary   mb-4">Add</button>
-<button form="penaltyDeleteForm" class="btn btn-danger ms-3 mb-4 ">Delete</button>
-
-</div> -->
 
                     </x-modal>
                 </div>

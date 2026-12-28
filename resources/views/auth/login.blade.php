@@ -2,7 +2,7 @@
     
     <div class="container hi row justify-content-center">
         <div class="main form rounded-4 p-1 pt-2 col-12 col-md-8 col-lg-6 col-xl-4">
-            <img src="{{ asset('../resources/img/SUT_Logo-removebg-preview.png') }}" alt="Sut logo" width="200px">
+            <img src="{{ asset('img/logo.png') }}" alt="Sut logo" width="200px">
 
             <form class="d-flex flex-column align-items-center" id="loginform" action="{{ route('login') }}" method="post">
                 @csrf

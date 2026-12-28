@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Laravel</title>
+    <title>{{ config('app.name') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -27,7 +27,7 @@
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
         <div class="container">
             <a href="{{ route('home') }}">
-                <img src="{{ asset('../resources/img/SUT_Logo-removebg-preview.png') }}" alt="sut log" width="140px">
+                <img src="{{ asset('img/logo.png') }}" alt="sut log" width="140px">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -40,7 +40,7 @@
                     <li class="nav-item ms-3">
                         <a class="nav-link active" aria-current="page" href="{{ route('browse.index') }}">Browse</a>
                     </li>
-                    @if (Auth::check() && Auth::user()->hasRole('Admin'))
+                    @if (Auth::check() && Auth::user()->hasRole('admin'))
                         <li><a href="{{ url('user') }}" class="nav-link active">
                                 user
                             </a></li>
@@ -58,7 +58,7 @@
 
                     @auth
 
-                        <div class="hidden sm:flex sm:items-center sm:ms-6">
+                        <div class="d-flex align-items-center ms-lg-4 mt-2 mt-lg-0">
                             <div class=" rounded-circle me-2 overflow-hidden"
                                 style="width:50px;height:50px; background-color:#f3f4f6">
                                 @if (Auth::user()->photo)
@@ -66,7 +66,7 @@
                                         src="data:image/jpeg;base64,{{ base64_encode(Auth::user()->photo) }}"
                                         alt="User Photo" />
                                 @else
-                                <img src="{{ asset('../resources/img/user.avif') }}" 
+                                <img src="{{ asset('img/user.avif') }}" 
                                 class="card-img-top rounded-circle" />
                                 @endif
                             </div>
