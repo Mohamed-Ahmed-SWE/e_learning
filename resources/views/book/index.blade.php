@@ -5,7 +5,7 @@
                 class="mb-0 d-flex justify-content-center align-items-center font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                 {{ __('Books') }}
             </h2>
-            <x-message />
+            <x-message class="w-50 mb-0" />
             <button x-data='' x-on:click.prevent="$dispatch('open-modal',
         'book-create')" class="btn"
                 style="background-color: #1a99aa;color:white">Create</button>
@@ -77,7 +77,7 @@
     </x-slot>
     <x-slot name='slot'>
     <div class="container text-center mt-3 d-flex justify-content-center">
-    <div class="row ms-5 gap-5">
+    <div class="row ms-md-5 gap-5 justify-content-center justify-content-md-start">
         @foreach ($books as $book)
             <button x-data=''
                     x-on:click.prevent="$dispatch('open-modal', 'book-{{ $book->id }}-info')"

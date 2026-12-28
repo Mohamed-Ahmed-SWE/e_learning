@@ -41,7 +41,7 @@
                         <a class="nav-link active" aria-current="page" href="{{ route('browse.index') }}">Browse</a>
                     </li>
                     @if (Auth::check() && Auth::user()->hasRole('admin'))
-                        <li><a href="{{ url('user') }}" class="nav-link active">
+                        <li class="nav-item ms-3 ms-lg-0"><a href="{{ url('user') }}" class="nav-link active">
                                 user
                             </a></li>
                     @endif

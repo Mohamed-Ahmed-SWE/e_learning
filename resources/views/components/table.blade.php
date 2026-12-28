@@ -1,4 +1,4 @@
-<div {{ $attributes->merge(['class' => 'd-flex justify-center']) }}>
+<div {{ $attributes->merge(['class' => 'overflow-x-auto']) }}>
     <table class="table table-striped mt-3  text-center">
         <thead>
             <tr>

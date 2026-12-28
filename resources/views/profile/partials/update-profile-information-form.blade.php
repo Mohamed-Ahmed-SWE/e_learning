@@ -57,7 +57,7 @@
                     <img class="rounded-circle" style="width:150px;height:150px;"
                         src="data:image/jpeg;base64,{{ base64_encode(Auth::user()->photo) }}">
                 @else
-                    <img src="{{ asset('img/default-photo.jpg') }}" class="rounded-circle" style="width:150px;height:150px;">
+                    <img src="{{ asset('img/user.avif') }}" class="rounded-circle" style="width:150px;height:150px;">
                 @endif
             </div>
             <x-text-input id="photo" name="photo" type="file" class="mt-1 block w-full" accept="image/*" />

@@ -57,6 +57,17 @@
             margin: auto;
         }
 
+        /* Small screens: the page fits the width, and two fingers zoom in */
+        @media (max-width: 767px) {
+            .pdf-viewer {
+                max-width: 100%;
+            }
+
+            footer ul li:last-child {
+                display: none;
+            }
+        }
+
         .hidden {
             display: none;
         }
@@ -153,6 +164,7 @@
         const currentPage = document.getElementById("current_page");
         const viewer = document.querySelector(".pdf-viewer");
         let currentPDF = {};
+        let renderTask = null;
 
         function resetCurrentPDF() {
             currentPDF = {
@@ -189,7 +201,10 @@
 
         function loadPDF() {
             const pdfPath = "{{ route('pdf.file', $book->id) }}";
-            const pdfFile = pdfjsLib.getDocument(pdfPath);
+            const pdfFile = pdfjsLib.getDocument({
+                url: pdfPath,
+                isEvalSupported: false, // a PDF must not run code (CVE-2024-4367)
+            });
             resetCurrentPDF();
             pdfFile.promise.then((doc) => {
                 currentPDF.file = doc;
@@ -213,7 +228,9 @@
                     canvasContext: context,
                     viewport: viewport,
                 };
-                page.render(renderContext);
+                renderTask?.cancel();
+                renderTask = page.render(renderContext);
+                renderTask.promise.catch(() => {}); // cancelled by a faster click
             });
             currentPage.innerHTML =
                 currentPDF.currentPage + " of " + currentPDF.countOfPages;

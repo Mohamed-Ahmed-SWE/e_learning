@@ -241,31 +241,17 @@
     </div>
 </form>
 
-                        <div class="mt-4">
-                            <form action=" {{ route('user.addPenalty', ['user' => $user->id]) }}"
-                                method="post" id="penaltyAddForm">
-                                @csrf
-                                <select name="penalty_id" class="form-select" required>
-                                    <option value="">Select Penalty</option>
-                                   
-                                        <option value="1">LOW
-                                        </option>
-                                        <option value="2">HIGH
-                                        </option>
-                                </select>
-
-
-
-
-                        </div>
-                        <div class="d-flex justify-content-center mt-4">
-                        <button  class="btn btn-primary   mb-4">Add</button>
-
-
-                        </div>
-
+                        <form action="{{ route('user.addPenalty', ['user' => $user->id]) }}" method="post" class="mt-4">
+                            @csrf
+                            <select name="penalty_id" class="form-select" required>
+                                <option value="">Select Penalty</option>
+                                <option value="{{ App\Models\Penalty::LOW }}">LOW</option>
+                                <option value="{{ App\Models\Penalty::HIGH }}">HIGH</option>
+                            </select>
+                            <div class="d-flex justify-content-center mt-4">
+                                <button class="btn btn-primary mb-4">Add</button>
+                            </div>
                         </form>
-
 
                     </x-modal>
                 </div>

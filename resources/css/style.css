@@ -139,3 +139,10 @@ body {
 .card:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
+
+/* Small screens: two books in a row, all of the same size */
+@media (max-width: 767px) {
+    button.book-shape {
+        flex: 0 0 120px;
+    }
+}
