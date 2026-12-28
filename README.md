@@ -4,6 +4,8 @@ A library site. Students search the books, then borrow, reserve or buy them and 
 
 ![The home page, with the most borrowed books](docs/screenshots/home.jpg)
 
+**[Watch the demo video](docs/demo.mp4)** (72 seconds, no sound): a student borrows, reads and reserves, then the admin adds a book, takes one back and gives a penalty.
+
 ## What each user can do
 
 | User | Can |
