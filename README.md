@@ -113,6 +113,27 @@ Laravel 12, Blade, Bootstrap 5, Alpine.js, Vite, MySQL, PDF.js
 
 This is a fork of [the team's repository](https://github.com/abdelrhmanmahdY/e_learning).
 
+## Team
+
+The site was made by the team of the original repository:
+
+- Abdelrahman Mahdy
+- Fady Mahrous
+- Kirellos
+
+## Why I forked it
+
+I am Mohamed Ahmed. I took this site to test it in my Software Testing course. Abdelrahman was with me in the same testing project: [Automation Testing for E-Learning System](https://github.com/Mohamed-Ahmed-SWE/Automation-Testing-for-E-Learning-System).
+
+## What I fixed in this fork
+
+- **Permissions:** only the admin can add, edit or delete books and users. A student cannot borrow in the name of another student.
+- **Penalties:** a penalty now really stops borrowing, reserving or opening the books.
+- **Waiting line:** when a book comes back, only the first student in the line can take it.
+- **PDF files:** they are private now. Only the borrower, the buyer and the admin can open them.
+- **Pages:** small screens, the penalty form and the PDF reader work.
+- **Setup:** one command makes the database with demo data, the libraries are updated, and tests run on GitHub.
+
 ## License
 
 [Apache License 2.0](LICENSE)
