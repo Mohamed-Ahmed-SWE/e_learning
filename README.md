@@ -45,7 +45,7 @@ You need [PHP 8.2 or newer](https://www.php.net/), [Composer](https://getcompose
    npm run build
    ```
 
-2. Create an empty database named `library`.
+2. Create an empty database named `library`. With XAMPP, start MySQL first.
 
 3. Copy `.env.example` to a new file named `.env`. If your database user is not `root` without a password, change `DB_USERNAME` and `DB_PASSWORD` in it.
 
